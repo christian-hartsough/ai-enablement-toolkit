@@ -1,16 +1,22 @@
 # AI Enablement Toolkit
 
-A toolkit for capturing how people work and developing a technical solution concept.
+A two-step toolkit for capturing how people work and developing a technical solution concept. Choose [Claude](Claude/) or [Codex](Codex/).
 
 ## 1. Workflow Capture
 
-Use the [workflow capture template](templates/process-capture.md) after a conversation to record how the work happens and where people get stuck. Keep filled copies in your private notes.
+Fill in the **Workflow Capture** template after a conversation to record how the work happens and where people get stuck. Keep filled copies in your private notes.
 
 ## 2. Technical Thinking Partner
 
-Open the toolkit in Codex or Claude Code. Give the Technical Thinking Partner a shareable summary of the workflow and any proposed solution. The agent uses the Technical Solution Concept skill to challenge assumptions, compare options, and suggest a way to validate the concept.
+Start a session from the folder for your tool. Give the **Technical Thinking Partner** a shareable workflow summary and any idea you want it to pressure-test. It uses the **Technical Solution Concept** skill to compare options and suggest what to validate.
 
-- **Codex** — Ask Codex to use the `technical_thinking_partner` agent with your workflow summary. Its project configuration tells it to read the Concept skill.
-- **Claude Code** — Ask Claude to use the `technical-thinking-partner` agent with the same summary. Its project configuration preloads the Concept skill.
+- In **Claude Code**, open `Claude/` and ask for the `technical-thinking-partner` agent.
+- In **Codex**, open `Codex/` and ask for the `technical_thinking_partner` agent.
 
-For example, if people repeatedly ask for DAX help, the thinking partner can compare a searchable guide, an advisory Power BI companion, and automated intake or routing. It should explain what each option would solve and what evidence would justify a pilot.
+## Files by tool
+
+| Piece | Claude | Codex |
+| --- | --- | --- |
+| **Workflow Capture** · Blank notes template | [Template](Claude/Workflow%20Capture.md) | [Template](Codex/Workflow%20Capture.md) |
+| **Technical Thinking Partner** · Agent instructions | [Agent](Claude/.claude/agents/technical-thinking-partner.md) | [Agent](Codex/.codex/agents/technical_thinking_partner.toml) |
+| **Technical Solution Concept** · The method the agent follows | [Skill](Claude/.claude/skills/technical-solution-concept/SKILL.md) | [Skill](Codex/.agents/skills/technical-solution-concept/SKILL.md) |
