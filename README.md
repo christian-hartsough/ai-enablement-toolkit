@@ -13,6 +13,12 @@ Start a session from the folder for your tool. Bring a shareable workflow summar
 - In **Claude Code**, open `Claude/` and ask for the `solution-thinking-partner` agent.
 - In **Codex**, open `Codex/` and ask for the `solution_thinking_partner` agent.
 
+### Optional draw.io integration
+
+Set up the draw.io plugin for Codex CLI or Claude Code to create editable `.drawio` files. [Official draw.io setup](https://www.drawio.com/docs/manual/generate/drawio-mcp-server/#create-diagram-files-in-your-project)
+
+Try asking “Sketch the two invoice extraction options in draw.io. Show how a script and an AI extractor feed the same validation and approval steps.”
+
 ## Files by tool
 
 | Piece | Claude | Codex |

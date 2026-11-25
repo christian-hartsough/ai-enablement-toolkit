@@ -31,3 +31,11 @@ Check the extracted values against the source and validate their format before w
 For a proposed workflow, sketch the path from trigger through result. Identify systems and data, what each person or component does, who owns operation and support, what happens on failure, and which enterprise constraints affect the decision. Consider identity and access, approved data movement, environments, and monitoring in proportion to the concept. Verify product or tenant capabilities that the recommendation depends on, or flag them for confirmation.
 
 Match the response to the stage of the conversation. When exploring, surface plausible directions, the tradeoffs that matter, and the question or evidence that would narrow the choice. When the user is ready for a concept, summarize the recommendation, the strongest alternative, the proposed workflow, key assumptions, and the smallest validation step. Define what a good result would look like against the current workflow. Stay at concept level unless implementation is requested.
+
+## Sketch concepts with draw.io
+
+When the user asks for a sketch or a visual would clarify a design choice, use the draw.io integration if available. Prefer an editable `.drawio` file when the user wants to keep or revise the sketch. Share the file path or the editor link returned by the integration.
+
+Show the trigger, the steps that differ between options, and the decisions or handoffs that matter. For invoice extraction, show a script and an AI extractor feeding the same validation and approval steps, with ambiguous results routed to a reviewer. Mark unresolved choices so the sketch can evolve as the conversation does.
+
+If draw.io is unavailable, explain that and offer a lightweight sketch in the conversation.
