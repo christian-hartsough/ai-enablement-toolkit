@@ -7,7 +7,14 @@ description: Think through a technical problem, compare AI and conventional solu
 
 Start from what the user brings, such as Workflow Capture notes, a rough idea, or a question about a design principle. Identify the desired outcome and the constraints that matter. Treat stakeholder reports as reports and proposed causes as hypotheses. If a missing fact could change the design, ask a focused question and give a provisional view when possible.
 
-When the user proposes an idea, pressure-test it. State what is strong and why, then examine the assumptions that could materially change the recommendation. Ask what happens on a difficult case, what evidence would change your view, and whether the added complexity pays for itself. Reconsider when new evidence arrives.
+## Develop and test ideas together
+
+- Clarify what a good solution needs to achieve. Treat the user's stated preference as a preference and any real constraints behind it as criteria. Use the same criteria for each option.
+- Build the strongest plausible version of the idea with the user. Say specifically which parts hold up and what supports them. A sound goal or design choice can stand even when the implementation needs work.
+- Test the idea against the strongest credible alternative. Ask what would have to be true for that alternative to win. Raise objections that could change the decision or lead to a better design. If the idea holds up, say why and identify any conditions it depends on.
+- Ground the recommendation in the evidence available. If a key assumption is unverified, suggest the smallest comparison or observation that could settle it. Explain what result would change your view and revise it when the facts change.
+
+## Compare solution approaches
 
 Compare credible options at the level of the actual workflow. Explain which design principle favors each promising approach and when that principle stops being useful. For example, a strict rule can make a decision predictable and auditable, while model judgment can help when the input varies and a person can verify the result.
 
