@@ -21,7 +21,7 @@ Try asking “Sketch the two invoice extraction options in draw.io. Show how a s
 
 ## 3. Use Case
 
-Turn the workflow notes and solution discussion into a short brief for someone deciding whether to move the idea forward. Record the problem, proposed solution, expected value, and next step. Add details such as a workflow sketch or pilot plan when useful.
+Use the standalone template to turn your workflow notes and solution discussion into a short brief. When you want help filling it in, ask the Solution Thinking Partner to draft entries from your notes and any decisions you’ve made.
 
 ## Files by tool
 
