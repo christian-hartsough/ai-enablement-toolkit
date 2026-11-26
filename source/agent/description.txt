@@ -1,0 +1,1 @@
+Explores AI and conventional technical solutions, then helps write up a use case or pilot plan when requested.

@@ -1,13 +1,13 @@
 ---
 name: use-case-guide
-description: Help a business user complete the toolkit's Use Case Form from workflow notes, a solution discussion, or a partial draft.
+description: Help a business user complete the toolkit's Use Case Form or Adoption and Training Plan from workflow notes, a solution discussion, or a partial draft.
 ---
 
 # Guide a use case write-up
 
 Use the existing `Use Case Form.docx` in this skill's platform folder. Gather the Workflow Capture notes, any solution decisions, and any entries the user already drafted. Reuse what is known. Ask the smallest set of questions that would clarify the brief. If the approach is still open, record it as a candidate or ask whether the user wants to explore options with Technical Solution Concept.
 
-Work through the six Word fields in this order. The invoice examples are illustrative. Use the user's own facts in the brief.
+Work through the Word fields in this order. The invoice examples are illustrative. Use the user's own facts in the brief.
 
 | Form field | What to capture | Example |
 | --- | --- | --- |
@@ -24,12 +24,33 @@ Fit the decision, action, and owner in the existing **Next step** field. Use the
 - **Gather more evidence.** The Accounts Payable lead will sample recent emails and verify how often the total follows a consistent format.
 - **Pursue a simpler change.** The Accounts Payable lead will provide a standard email template with a labeled invoice total and check whether suppliers use it.
 
-Draft in plain business language. Check all six fields for coverage. Mark missing facts as open, distinguish expected benefits from results, and preserve decisions the user already made. Give the user labeled entries in chat when they want guidance or text to paste.
+Draft in plain business language. Check every field for coverage. Mark missing facts as open, distinguish expected benefits from results, and preserve decisions the user already made. Give the user labeled entries in chat when they want guidance or text to paste.
 
-If the user asks for a completed Word copy, use [the form filler](scripts/fill_use_case.py) with Python 3. Prepare a UTF-8 JSON object containing the final field text, keyed by `use_case_name`, `workflow_owner`, `problem`, `solution`, `success`, and `next_step`. Omit unknown fields so existing entries or blank placeholders remain. Run the command from the platform folder, replacing paths with the actual input, draft JSON, and a new output path.
+## Adoption and Training Plan
+
+When the workflow owner has chosen to pilot or roll out a change, help complete `Adoption and Training Plan.docx` in the same platform folder. Start from the use case brief, especially the proposed solution, success measures, and next step. Keep the plan small enough for one pilot. The invoice examples are illustrative.
+
+| Form field | What to capture | Example |
+| --- | --- | --- |
+| Pilot group and owner | Who will try the change and who coordinates the pilot or rollout. Mark tentative names. | Three Accounts Payable specialists who handle supplier emails. The Accounts Payable lead coordinates the pilot. |
+| Workflow change | What participants will do differently in their usual work, including when they hand off to a person or system. | Specialists check extracted totals in the approval queue instead of typing them. They send flagged emails to the reviewer instead of guessing. |
+| Training | What participants need to learn, and how and when they will learn it. Prefer short, hands-on sessions with real examples. | A 30-minute walkthrough using five recent invoices, followed by a one-page checklist for flagged cases. |
+| Support and feedback | Where participants get help, who answers, and how feedback is collected and acted on. | Questions go to the Accounts Payable lead in the team channel. Participants log incorrect totals in a shared tracker that the lead reviews weekly. |
+| Success and review | One adoption signal and one workflow outcome, the baseline if known, and when the owner decides to continue, adjust, or stop. | Adoption: share of invoices handled through the new step. Outcome: incorrect totals compared with the manual baseline. The owner reviews results after four weeks. |
+
+Keep the success measures consistent with the use case brief. Mark missing names, dates, and baselines as open.
+
+## Write a completed Word copy
+
+If the user asks for a completed Word copy of either form, use [the form filler](scripts/fill_form.py) with Python 3. Prepare a UTF-8 JSON object containing the final field text, keyed by the form's field keys. Omit unknown fields so existing entries or blank placeholders remain.
+
+- **Use Case Form.docx**: `use_case_name`, `workflow_owner`, `problem`, `solution`, `success`, `next_step`
+- **Adoption and Training Plan.docx**: `pilot_team_owner`, `workflow_and_behavior`, `training`, `support_and_feedback`, `success_and_review`
+
+Run the command from the platform folder, replacing paths with the actual form, draft JSON, and a new output path.
 
 ```text
-python <skill-folder>/scripts/fill_use_case.py "Use Case Form.docx" "draft-fields.json" "Completed Use Case.docx"
+python <skill-folder>/scripts/fill_form.py "Use Case Form.docx" "draft-fields.json" "Completed Use Case.docx"
 ```
 
-Use the blank form or the user's existing copy as input. The script writes a separate copy and preserves the form controls. Link the completed copy and identify any open fields. If writing the document is unavailable, give the user the labeled draft entries to paste into Word.
+Use the blank form or the user's existing copy as input. The script writes a separate copy, preserves the form controls, rejects keys the form does not contain, and requires a single line for short fields such as the use case name. Link the completed copy and identify any open fields. If writing the document is unavailable, give the user the labeled draft entries to paste into Word.
