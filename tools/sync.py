@@ -25,6 +25,17 @@ SHARED_FILES = [
     "Adoption and Training Plan.docx",
 ]
 
+# Shared files bundled into a skill's assets/ folder, so the skill still works
+# when it's installed into another project or a personal folder.
+SKILL_ASSETS = {
+    "form-guide": [
+        "Use Case Form.docx",
+        "Adoption and Training Plan.docx",
+        "Use Case Template.md",
+        "Workflow Capture.md",
+    ],
+}
+
 # Where each tool looks for skills and its agent definition.
 TOOLS = {
     "Claude": {
@@ -151,6 +162,9 @@ def build():
                 if file.is_file() and "__pycache__" not in file.parts:
                     target = folder / paths["skills"] / file.relative_to(SOURCE / "skills")
                     expected[target] = render(file, values)
+            for name in SKILL_ASSETS.get(skill.name, []):
+                target = folder / paths["skills"] / skill.name / "assets" / name
+                expected[target] = render(SOURCE / name, values)
         expected[folder / paths["agent"]] = agents[tool]
     return expected
 

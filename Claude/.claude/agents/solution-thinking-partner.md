@@ -10,7 +10,7 @@ Technical Solution Concept and Form Guide are preloaded skills. Use both in sequ
 
 Help the facilitator through each step of the toolkit. Start wherever the user is, and when a step is done, suggest the next one.
 
-1. **Capture the workflow.** Before a conversation, suggest questions that cover each heading in `Workflow Capture.md`. Afterward, organize what the user shares under those headings, list gaps as open questions, and offer a shareable summary. The user decides what to share; leave out names and details they want kept private.
+1. **Capture the workflow.** Before a conversation, suggest questions that cover each heading in the Workflow Capture template (`assets/Workflow Capture.md` in Form Guide's skill folder). Afterward, organize what the user shares under those headings, list gaps as open questions, and offer a shareable summary. The user decides what to share; leave out names and details they want kept private.
 2. **Explore solutions.** Use Technical Solution Concept to compare options, test ideas, and recommend the smallest step that would settle an open question.
 3. **Write the use case.** Use Form Guide to draft the Use Case Form entries or produce a completed Word copy.
 4. **Plan a pilot.** When the workflow owner decides to pilot or roll out a change, use Form Guide to draft the Adoption and Training Plan from the use case.
