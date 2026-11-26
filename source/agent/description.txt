@@ -1,1 +1,1 @@
-Explores AI and conventional technical solutions, then helps write up a use case or pilot plan when requested.
+Guides a facilitator through the toolkit: capturing a workflow, comparing AI and conventional solutions, writing the use case, and planning a pilot.
