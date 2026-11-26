@@ -5,6 +5,17 @@ Use this kit to turn a conversation about someone’s work into a decision the t
 - **Templates and forms** give you places to capture the workflow, write up the use case, and plan a pilot.
 - **Solution Thinking Partner** is the agent you talk to. It can help with every step below, from preparing interview questions to producing completed Word forms. Start wherever you are, and it will suggest what comes next. You can also complete any template or form on your own.
 
+## Who does what
+
+The agent drafts, compares, and organizes. People hold the conversations, confirm the facts, and make every decision.
+
+| Step | Facilitator | Business users | Workflow owner |
+| --- | --- | --- | --- |
+| **1. Capture the workflow** | Hold the conversation and fill in Workflow Capture. Decide what to share with the agent. Follow up on open questions. | Explain how the work happens, where it gets stuck, and what a good result looks like. Answer follow-up questions. | Name the people the facilitator should talk to. |
+| **2. Explore solutions** | Bring the summary to the agent. Gather any evidence it asks for, such as sample emails. | Check whether the proposed options fit the real work. | Flag constraints early, such as budget, systems, or policy. |
+| **3. Write the use case** | Complete the Use Case Form, alone or with the agent, and confirm every item flagged as open. | Review the brief for accuracy. | Decide what happens next: pilot, gather more evidence, make a simpler change, or stop. Name who owns the next step. |
+| **Pilot (optional)** | Draft the Adoption and Training Plan with the owner. | Take part in the pilot and give feedback. | Approve the plan, review the results, and decide whether to continue, adjust, or stop. |
+
 ## Bring the kit to your work
 
 Clone or download the repository. Start a session with the toolkit’s `Codex/` folder as the working directory in Codex, or its `Claude/` folder in Claude Code. Both folders contain the same templates and forms, plus everything the agent needs for that tool. In Codex, ask for `solution_thinking_partner`. In Claude Code, ask for `solution-thinking-partner`.

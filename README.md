@@ -6,7 +6,7 @@ A toolkit for business teams to decide where AI or a simpler change could improv
 - **Business users** describe the workflow, explain where it gets stuck, and review proposed changes.
 - **Workflow owner** reviews the use case brief and decides what the team will do next.
 
-The **Solution Thinking Partner** is an AI agent that can help with every step below. Start wherever you are, and it will suggest what comes next. You can also complete any template or form on your own.
+The **Solution Thinking Partner** is an AI agent that can help with every step below. Start wherever you are, and it will suggest what comes next. You can also complete any template or form on your own. For each person's actions at every step, see **Who does what** in the setup guide for [Claude](Claude/How%20to%20Use%20the%20Toolkit.md#who-does-what) or [Codex](Codex/How%20to%20Use%20the%20Toolkit.md#who-does-what).
 
 ## 1. Workflow Capture
 
