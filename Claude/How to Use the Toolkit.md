@@ -24,10 +24,10 @@ Give the agent your summary and any idea you already have. Ask it to explain wha
 
 ## 3. Write up the use case
 
-When you have a direction worth testing, open the [Use Case Template](Use%20Case%20Template.md) and fill it in yourself or ask the same agent to help. Use the discussion to capture the problem, proposed solution, expected value, and next step. Include optional details where they help someone make a decision. Ask for draft entries in chat or point the agent to a working copy.
+When you have a direction worth testing, save a working copy of the [Use Case Form](Use%20Case%20Form.docx) and fill it in using Word. Use the discussion to capture the problem, proposed solution, expected value, and next step. Include optional details where they help someone make a decision. Ask the agent to draft entries you can paste into the form, or use the [Markdown template](Use%20Case%20Template.md) with the agent.
 
 > Help me fill in the existing Use Case Template using our discussion. Capture the proposed approach, how we’ll measure success, and what we still need to confirm.
 
 ## Planned additions
 
-The current kit uses an editable Markdown template and the Technical Solution Concept skill for the write-up. The planned **Use Case Guide** skill will focus on helping users complete an editable **Word form** they can also fill in on their own.
+The planned **Use Case Guide** skill will focus on helping users complete the Word form.
