@@ -16,11 +16,57 @@ The agent drafts, compares, and organizes. People hold the conversations, confir
 | **3. Write the use case** | Complete the Use Case Form, alone or with the agent, and confirm every item flagged as open. | Review the brief for accuracy. | Decide what happens next: pilot, gather more evidence, make a simpler change, or stop. Name who owns the next step. |
 | **Pilot (optional)** | Draft the Adoption and Training Plan with the owner. | Take part in the pilot and give feedback. | Approve the plan, review the results, and decide whether to continue, adjust, or stop. |
 
-## Bring the kit to your work
+## Set up
 
-Clone or download the repository. Start a session with the toolkit’s `Codex/` folder as the working directory in Codex, or its `Claude/` folder in Claude Code. Both folders contain the same templates and forms, plus everything the agent needs for that tool. In Codex, ask for `solution_thinking_partner`. In Claude Code, ask for `solution-thinking-partner`.
+Clone the toolkit repository once on each machine you use. Nothing needs to be uploaded or built for Claude Code or Codex; the installer copies the agent and its skills to where each tool looks for them. Run every command below from the root of the toolkit repository. On some machines the command is `python3` instead of `python`.
 
-You can stay in the toolkit folder while working on a use case for another team or project. Paste a shareable workflow summary or provide a file you want the agent to read. Keep completed notes and use cases in the location you use for that work. If you start a fresh session, bring the workflow summary and any decisions you already made.
+| Option | Best for | Command |
+| --- | --- | --- |
+| **Add to a project** (recommended) | Working on a use case inside your own project folder | `python tools/install.py claude <project-folder>` or `python tools/install.py codex <project-folder>` |
+| **Personal install** | Having the agent in every project on this machine | `python tools/install.py claude --personal` or `python tools/install.py codex --personal` |
+| **Use from the clone** | Trying the toolkit without installing anything | None. Open the `Claude/` or `Codex/` folder |
+| **claude.ai** | Working in the Claude web or desktop app instead of Claude Code | `python tools/install.py claude-ai <output-folder>`, then the steps below |
+
+### Add to a project
+
+The installer adds these to your project folder:
+
+- **Claude Code:** `.claude/agents/solution-thinking-partner.md`, and the skills in `.claude/skills/`
+- **Codex:** `.codex/agents/solution_thinking_partner.toml`, and the skills in `.agents/skills/`
+
+Start a session in that project and ask for the agent. In Claude Code, ask for `solution-thinking-partner`. In Codex, ask for `solution_thinking_partner`. Completed forms and notes are written to your project folder.
+
+Only the toolkit’s own skill folders and agent file are replaced. Your other skills and tool settings are left alone. Commit the added files if you want the agent available when you clone the project elsewhere.
+
+### Personal install
+
+The same files go into your home folder instead: `~/.claude/agents/` and `~/.claude/skills/` for Claude Code, or `~/.codex/agents/` and `~/.agents/skills/` for Codex. The agent is then available in every project on that machine. Repeat the install on each machine you use.
+
+### Use from the clone
+
+Open the toolkit’s `Claude/` folder in Claude Code or its `Codex/` folder in Codex. Everything is already in place. Keep your completed notes and forms somewhere else, since this folder is part of the toolkit repository.
+
+### claude.ai
+
+claude.ai has no custom agents, so you use the skills directly, plus the agent’s instructions in a Project. Skills need code execution, which you turn on in claude.ai’s settings.
+
+1. Run `python tools/install.py claude-ai <output-folder>`. It writes `form-guide.zip`, `technical-solution-concept.zip`, and `Project instructions.md`.
+2. In claude.ai, upload each ZIP as a custom skill and turn it on. The menu location has moved between app versions; look under **Customize** or **Settings** for **Skills**.
+3. Create a Project and paste the contents of `Project instructions.md` into its instructions.
+4. Chat inside that Project.
+
+### Update
+
+Run `git pull` in the toolkit repository, then repeat the install command you used. For claude.ai, rebuild the ZIPs and upload them again.
+
+### If the agent doesn’t appear
+
+- **Check the folder.** Start the session in the project folder you installed into, or in one of its subfolders inside the same repository.
+- **Claude Code:** Run `/skills` to check that `form-guide` and `technical-solution-concept` are listed. If they’re missing, run `/reload-skills` or start a new session.
+- **Codex:** Start a new session after installing. If Codex asks whether to trust the project folder, trust it so the project’s settings load.
+- **Forms aren’t filling in:** The form filler needs Python 3 on the machine.
+
+When you’re working on a use case, paste a shareable workflow summary or point the agent at a file. If you start a fresh session, bring the summary and any decisions you’ve already made.
 
 ## 1. Capture the workflow
 

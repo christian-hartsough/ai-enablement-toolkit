@@ -1,6 +1,6 @@
 # Repository Structure
 
-This page explains how the repository is laid out, why it's laid out that way, and which alternatives we considered and rejected. Read it before you change anything in `source/`, `tools/`, or the tool folders.
+This page explains how the repository is laid out, why it's laid out that way, and which alternatives we considered and rejected. For the tests, see [Test Structure](Test%20Structure.md). Read it before you change anything in `source/`, `tools/`, or the tool folders.
 
 ## The short version
 
@@ -15,6 +15,7 @@ This page explains how the repository is laid out, why it's laid out that way, a
 ai-enablement-toolkit/
 ├── README.md                    What the toolkit is and how to start
 ├── Repository Structure.md      This page
+├── Test Structure.md            What the tests check and why
 ├── source/                      The single place to edit content
 │   ├── How to Use the Toolkit.md
 │   ├── Workflow Capture.md
@@ -40,7 +41,9 @@ ai-enablement-toolkit/
 │   ├── .codex/agents/
 │   └── .agents/skills/
 ├── tools/sync.py                Builds Claude/ and Codex/ from source/
-├── tests/test_toolkit.py        Four small checks
+├── tools/install.py             Copies the agent and skills into a project, your home folder, or claude.ai ZIPs
+├── tools/check_tests.py         Plants bugs to prove the tests catch them
+├── tests/test_toolkit.py        Seven small checks
 └── .github/workflows/checks.yml Runs the sync check and tests on every push
 ```
 
@@ -48,7 +51,15 @@ ai-enablement-toolkit/
 
 ### Two complete tool folders
 
-Business users clone the repo, open one folder, and start a session. Claude Code and Codex each look for skills and agents at fixed paths relative to the folder you open: `.claude/` for Claude, and `.agents/` and `.codex/` for Codex. Giving each tool its own complete folder means nobody needs setup steps, path configuration, or knowledge of the other tool. The cost is duplication, which the next decision deals with.
+Claude Code and Codex each look for skills and agents at fixed paths: `.claude/` for Claude, and `.agents/` and `.codex/` for Codex. Each tool folder is laid out exactly the way that tool expects, so it works when opened directly and is the ready-made copy the installer works from. The cost is duplication, which the next decision deals with.
+
+### Install into your own project
+
+The toolkit is meant to be brought into the project you're working on, so completed forms and notes stay with that work. `tools/install.py` copies the agent and skills from a tool folder into a project, into your home folder (`--personal`), or into ZIPs for claude.ai. It replaces only the toolkit's own skill folders and agent file, so updating is the same command after a `git pull`.
+
+### Skills carry what they need
+
+A skill installed into a project or home folder arrives without the rest of the toolkit. So Form Guide bundles the Word forms and Markdown templates in its own `assets/` folder, copied there by the sync script from `source/`. Its instructions spell out where the skill folder is in each install location and write completed copies to the project folder, never into the skill.
 
 ### One source, generated copies
 
@@ -79,7 +90,7 @@ Both forms share one skill because they share one script and the same drafting r
 
 ### One agent, two wrappers
 
-Both agents share the same thinking-partner instructions (`source/agent/instructions.md`). Only the parts that are really tool-specific differ: Claude's agent preloads skills through front matter, while Codex's agent reads skill files by path. Those short paragraphs live in `intro-claude.md` and `intro-codex.md`, and the sync script builds the right file format for each tool.
+Both agents share the same thinking-partner instructions (`source/agent/instructions.md`). Only the parts that are really tool-specific differ: Claude's agent preloads skills through front matter, while Codex's agent names its skills and falls back to the project or personal skill folder if they aren't loaded. Those short paragraphs live in `intro-claude.md` and `intro-codex.md`, and the sync script builds the right file format for each tool.
 
 ### One form filler for both forms
 
@@ -87,14 +98,7 @@ Both agents share the same thinking-partner instructions (`source/agent/instruct
 
 ### Minimal tests
 
-The tests check only what can quietly break the toolkit:
-
-1. The tool folders match `source/`.
-2. Each Word form's fields match `form-fields.json`.
-3. Every field of each form can be filled, and the filled copy reopens with the same fields.
-4. A short field rejects multi-line text.
-
-They run with the standard library in well under a second.
+Seven standard-library tests cover what can quietly break the toolkit: drift between the tool folders and `source/`, forms filled wrongly, agent and skill files the tools can't load, and installs that miss or overwrite files. `tools/check_tests.py` proves they work by planting bugs. [Test Structure](Test%20Structure.md) explains each test and the reasoning behind them.
 
 ### Line endings are pinned
 
@@ -104,6 +108,7 @@ They run with the standard library in well under a second.
 
 | Avoided | Why |
 | --- | --- |
+| **Installing by symlink** | Symlinks into a project would break on Windows and point back at the clone, so moving or deleting the clone would break every project. The installer copies instead. |
 | **Symlinks from the tool folders to `source/`** | Git on Windows checks symlinks out as small text files by default, so the skills would silently break for many business users. ZIP downloads from GitHub don't keep them either. |
 | **Making users run a build step** | The tool folders are committed ready to use. Only maintainers run `sync.py`. |
 | **Git submodules or a separate package** | That adds clone steps and version management for a handful of text files. |
@@ -111,7 +116,7 @@ They run with the standard library in well under a second.
 | **Deleting the Markdown template** | Some facilitators work in Markdown notes. Generating its field sections from the shared list removes the drift risk without dropping it. |
 | **A templating engine or third-party libraries** | Plain `{{TOKEN}}` replacement and the standard library cover the need. Nothing to install, nothing to upgrade. |
 | **A generated-file header in every output** | The templates are copied by end users, so a "do not edit" banner would end up in their working documents. CI catches edits to generated files instead. |
-| **A larger test suite or linters** | The risk here is drift, not complex logic. Four focused checks cover it without slowing anyone down. |
+| **A larger test suite or linters** | The risk here is drift, not complex logic. Seven focused checks cover it without slowing anyone down. |
 | **Naming skills in user-facing docs** | People talk to the agent, not to skills. Naming skills there adds vocabulary nobody needs and makes renames costly. |
 | **Swapping Power Automate for neutral wording** | The audience runs on Microsoft 365, so the specific guidance helps more than a generic list would. |
 | **Touching files the toolkit doesn't own** | `sync.py` owns only each tool's skills and agents folders, so a renamed or deleted skill is cleaned up. Tool settings, such as `.claude/settings.local.json`, are left alone. Personal skills belong in your user-level skills folder, not in this repo. |
@@ -126,7 +131,8 @@ They run with the standard library in well under a second.
 | Add or rename a form field | The `.docx` in `source/` (set the content control's tag) **and** `source/form-fields.json` | Run the sync and the tests |
 | The agent's behavior | `source/agent/instructions.md` | Run the sync |
 | Add a skill | A new folder under `source/skills/` | Run the sync. It's added to both tools and the Claude agent's skill list |
-| Add a new Word form | The `.docx` in `source/`, the name in `SHARED_FILES` in `tools/sync.py`, and its fields in `form-fields.json` | Run the sync and the tests |
+| Add a new Word form | The `.docx` in `source/`, its name in `SHARED_FILES` and `SKILL_ASSETS` in `tools/sync.py`, and its fields in `form-fields.json` | Run the sync and the tests |
+| Update a project that already has the toolkit | Nothing | Run the install command again |
 
 Before committing, run:
 
