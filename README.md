@@ -2,6 +2,8 @@
 
 A toolkit for capturing how people work, exploring solutions, and writing up a use case. Choose [Claude](Claude/) or [Codex](Codex/).
 
+For setup and example prompts, read **How to Use the Toolkit** for [Claude](Claude/How%20to%20Use%20the%20Toolkit.md) or [Codex](Codex/How%20to%20Use%20the%20Toolkit.md).
+
 ## 1. Workflow Capture
 
 Fill in the **Workflow Capture** template after a conversation to record how the work happens and where people get stuck. Keep filled copies in your private notes.
