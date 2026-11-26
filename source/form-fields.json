@@ -1,0 +1,93 @@
+{
+  "use_case": {
+    "form": "Use Case Form.docx",
+    "fields": [
+      {
+        "key": "use_case_name",
+        "label": "Use case name",
+        "single_line": true,
+        "capture": "A short name that identifies the workflow and proposed change.",
+        "example": "Extract invoice totals from email"
+      },
+      {
+        "key": "workflow_owner",
+        "label": "Team or workflow owner",
+        "single_line": true,
+        "capture": "The team or role responsible for the workflow. Mark tentative ownership.",
+        "example": "Accounts Payable"
+      },
+      {
+        "key": "problem",
+        "label": "Problem and users",
+        "single_line": false,
+        "guidance": "Who does the work, what are they trying to accomplish, and where does the current process fall short? Include frequency, effort, or impact if known.",
+        "capture": "Who does the work, what they need to accomplish, and where the current process falls short. Include frequency, effort, or impact when known.",
+        "example": "Accounts Payable staff copy invoice totals from supplier emails into the approval queue. Formats vary, so staff sometimes have to check which amount is the total."
+      },
+      {
+        "key": "solution",
+        "label": "Proposed solution",
+        "single_line": false,
+        "guidance": "What would change in the workflow? Describe what people, automation, or AI would do. Explain why this approach fits and name the strongest alternative if it helps explain the choice.",
+        "capture": "What would change, what people or tools would do, and why the approach fits. State when a person takes over if relevant.",
+        "example": "Extract the amount and currency from predictable email formats using a parsing rule. Send ambiguous messages to a reviewer before approval."
+      },
+      {
+        "key": "success",
+        "label": "Expected value and success",
+        "single_line": false,
+        "guidance": "What should improve, and how would you tell? Include a baseline or target if you have one. Label estimates so readers can distinguish them from measured results.",
+        "capture": "What should improve, how to measure it, and any known baseline or target. Label estimates and proposed targets.",
+        "example": "Compare time per invoice and the number of incorrect totals with manual entry. Establish the manual baseline during the pilot."
+      },
+      {
+        "key": "next_step",
+        "label": "Next step",
+        "single_line": false,
+        "guidance": "What is the smallest useful way to test the idea or make a decision? Note who should be involved and any open question that could change the plan.",
+        "capture": "Record the decision or recommendation, the next action, and who owns it. Note anything that could change the decision.",
+        "example": "**Gather more evidence.** The Accounts Payable lead will sample recent emails and verify how often the total follows a consistent format."
+      }
+    ]
+  },
+  "adoption_plan": {
+    "form": "Adoption and Training Plan.docx",
+    "fields": [
+      {
+        "key": "pilot_team_owner",
+        "label": "Pilot group and owner",
+        "single_line": false,
+        "capture": "Who will try the change and who coordinates the pilot or rollout. Mark tentative names.",
+        "example": "Three Accounts Payable specialists who handle supplier emails. The Accounts Payable lead coordinates the pilot."
+      },
+      {
+        "key": "workflow_and_behavior",
+        "label": "Workflow change",
+        "single_line": false,
+        "capture": "What participants will do differently in their usual work, including when they hand off to a person or system.",
+        "example": "Specialists check extracted totals in the approval queue instead of typing them. They send flagged emails to the reviewer instead of guessing."
+      },
+      {
+        "key": "training",
+        "label": "Training",
+        "single_line": false,
+        "capture": "What participants need to learn, and how and when they will learn it. Prefer short, hands-on sessions with real examples.",
+        "example": "A 30-minute walkthrough using five recent invoices, followed by a one-page checklist for flagged cases."
+      },
+      {
+        "key": "support_and_feedback",
+        "label": "Support and feedback",
+        "single_line": false,
+        "capture": "Where participants get help, who answers, and how feedback is collected and acted on.",
+        "example": "Questions go to the Accounts Payable lead in the team channel. Participants log incorrect totals in a shared tracker that the lead reviews weekly."
+      },
+      {
+        "key": "success_and_review",
+        "label": "Success and review",
+        "single_line": false,
+        "capture": "One adoption signal and one workflow outcome, the baseline if known, and when the owner decides to continue, adjust, or stop.",
+        "example": "Adoption: share of invoices handled through the new step. Outcome: incorrect totals compared with the manual baseline. The owner reviews results after four weeks."
+      }
+    ]
+  }
+}

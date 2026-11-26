@@ -20,7 +20,7 @@ Write up the recommendation in the fillable **Use Case Form**. Business users ca
 
 ### Optional pilot handoff
 
-When the workflow owner chooses to pilot or roll out a change, use the **Adoption and Training Plan** to agree on who will try it, how they’ll learn it, and when the team will review the results.
+When the workflow owner chooses to pilot or roll out a change, use the **Adoption and Training Plan** to agree on who will try it, how they’ll learn it, and when the team will review the results. Fill it in directly in Word or ask the facilitator to use **Use Case Guide**.
 
 ## Tool setup
 
@@ -42,7 +42,11 @@ Try asking “Sketch the two invoice extraction options in draw.io. Show how a s
 | **Workflow Capture** · Blank notes template | [Template](Claude/Workflow%20Capture.md) | [Template](Codex/Workflow%20Capture.md) |
 | **Solution Thinking Partner** · Agent instructions | [Agent](Claude/.claude/agents/solution-thinking-partner.md) | [Agent](Codex/.codex/agents/solution_thinking_partner.toml) |
 | **Technical Solution Concept** · The method the agent follows | [Skill](Claude/.claude/skills/technical-solution-concept/SKILL.md) | [Skill](Codex/.agents/skills/technical-solution-concept/SKILL.md) |
-| **Use Case Guide** · Examples and help filling in the Word form | [Skill](Claude/.claude/skills/use-case-guide/SKILL.md) | [Skill](Codex/.agents/skills/use-case-guide/SKILL.md) |
+| **Use Case Guide** · Examples and help filling in both Word forms | [Skill](Claude/.claude/skills/use-case-guide/SKILL.md) | [Skill](Codex/.agents/skills/use-case-guide/SKILL.md) |
 | **Use Case** · Brief for a proposed solution | [Template](Claude/Use%20Case%20Template.md) | [Template](Codex/Use%20Case%20Template.md) |
 | **Use Case Form** · Fillable Word document | [Word form](Claude/Use%20Case%20Form.docx) | [Word form](Codex/Use%20Case%20Form.docx) |
 | **Adoption and Training Plan** · Optional pilot or rollout handoff | [Word form](Claude/Adoption%20and%20Training%20Plan.docx) | [Word form](Codex/Adoption%20and%20Training%20Plan.docx) |
+
+## Maintaining the toolkit
+
+`Claude/` and `Codex/` are generated from `source/`. Edit files in `source/`, then run `python tools/sync.py` and commit both. CI fails if the tool folders drift or a Word form stops matching its field list. See [Repository Structure](Repository%20Structure.md) for the layout and the reasoning behind it.
