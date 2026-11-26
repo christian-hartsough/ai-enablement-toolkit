@@ -4,7 +4,8 @@ Use this kit to turn a conversation about someone’s work into a use case you c
 
 - **Templates** give you places to capture the workflow and write up the use case.
 - **Solution Thinking Partner** is the agent you talk to. It helps develop promising ideas and challenges assumptions that could change the decision.
-- **Technical Solution Concept** is the skill the agent uses to compare options. It also helps fill in the current Use Case Template when asked.
+- **Technical Solution Concept** is the skill the agent uses to compare options.
+- **Use Case Guide** is the skill the agent uses to help complete the Word form.
 
 ## Bring the kit to your work
 
@@ -24,10 +25,6 @@ Give the agent your summary and any idea you already have. Ask it to explain wha
 
 ## 3. Write up the use case
 
-When you have a direction worth testing, save a working copy of the [Use Case Form](Use%20Case%20Form.docx) and fill it in using Word. Use the discussion to capture the problem, proposed solution, expected value, and next step. Ask the agent to draft entries you can paste into the form, or use the [Markdown template](Use%20Case%20Template.md) with the agent.
+When you have a direction worth testing, fill in a working copy of the [Use Case Form](Use%20Case%20Form.docx) yourself or ask the agent to use Use Case Guide. The skill gives examples for each field and helps identify what’s missing. You can ask for draft entries in chat or for a populated Word copy.
 
-> Help me fill in the existing Use Case Template using our discussion. Capture the proposed approach, how we’ll measure success, and what we still need to confirm.
-
-## Planned additions
-
-The planned **Use Case Guide** skill will focus on helping users complete the Word form.
+> Use the Use Case Guide to help me fill in the Word form based on our discussion. Flag anything I still need to confirm, then give me a completed Word copy.
