@@ -1,8 +1,9 @@
-"""Three small checks that keep the toolkit honest. Run: python -m unittest
+"""Small checks that keep the toolkit honest. Run: python -m unittest
 
 1. The Claude/ and Codex/ folders match what tools/sync.py builds from source/.
 2. Each Word form's tagged fields match source/form-fields.json.
 3. The form filler can fill every field of each form and the result reopens.
+4. Installing into a project adds the agent and skills and leaves other files alone.
 """
 
 import importlib.util
@@ -25,6 +26,7 @@ def load(name, path):
 
 
 sync = load("sync", ROOT / "tools/sync.py")
+install = load("install", ROOT / "tools/install.py")
 fill_form = load("fill_form", SOURCE / "skills/form-guide/scripts/fill_form.py")
 FORMS = json.loads((SOURCE / "form-fields.json").read_text(encoding="utf-8"))
 
@@ -71,6 +73,23 @@ class ToolkitTests(unittest.TestCase):
                 self.assertNotIn("showingPlcHdr", xml)
                 self.assertEqual(list(fill_form.list_fields(xml.encode("utf-8"))),
                                  [f["key"] for f in form["fields"]])
+
+    def test_install_into_project_keeps_other_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp)
+            own_skill = project / ".claude/skills/my-own-skill/SKILL.md"
+            own_skill.parent.mkdir(parents=True)
+            own_skill.write_text("keep", encoding="utf-8")
+
+            # Install twice: the second run is an update and must not fail.
+            install.install("claude", project)
+            install.install("claude", project)
+
+            skill = project / ".claude/skills/form-guide"
+            self.assertTrue((skill / "assets/Use Case Form.docx").is_file())
+            self.assertTrue((skill / "scripts/fill_form.py").is_file())
+            self.assertTrue((project / ".claude/agents/solution-thinking-partner.md").is_file())
+            self.assertEqual(own_skill.read_text(encoding="utf-8"), "keep")
 
     def test_short_field_rejects_multiple_lines(self):
         xml = document_xml(SOURCE / FORMS["use_case"]["form"])

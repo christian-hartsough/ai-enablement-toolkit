@@ -26,10 +26,16 @@ When the workflow owner chooses to pilot or roll out a change, use the **Adoptio
 
 ## Tool setup
 
-Open the folder for your tool and start a session there. The setup guides include example prompts for [Claude](Claude/How%20to%20Use%20the%20Toolkit.md) and [Codex](Codex/How%20to%20Use%20the%20Toolkit.md).
+Clone this repository, then add the agent and its skills to your project folder from the repository root:
 
-- In **Claude Code**, open `Claude/` and ask for the `solution-thinking-partner` agent.
-- In **Codex**, open `Codex/` and ask for the `solution_thinking_partner` agent.
+```text
+python tools/install.py claude <project-folder>
+python tools/install.py codex <project-folder>
+```
+
+Start a session in that project and ask for `solution-thinking-partner` in Claude Code or `solution_thinking_partner` in Codex. To make the agent available in every project instead, use `--personal` in place of the folder. To try it without installing, open the `Claude/` or `Codex/` folder directly.
+
+The setup guide covers every option, including claude.ai, along with updating and troubleshooting. Read it for [Claude](Claude/How%20to%20Use%20the%20Toolkit.md#set-up) or [Codex](Codex/How%20to%20Use%20the%20Toolkit.md#set-up).
 
 ### Optional draw.io integration
 
