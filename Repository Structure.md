@@ -41,7 +41,7 @@ ai-enablement-toolkit/
 │   └── .agents/skills/
 ├── tools/sync.py                Builds Claude/ and Codex/ from source/
 ├── tools/install.py             Copies the agent and skills into a project, your home folder, or claude.ai ZIPs
-├── tests/test_toolkit.py        Five small checks
+├── tests/test_toolkit.py        Seven small checks
 └── .github/workflows/checks.yml Runs the sync check and tests on every push
 ```
 
@@ -100,9 +100,13 @@ The tests check only what can quietly break the toolkit:
 
 1. The tool folders match `source/`.
 2. Each Word form's fields match `form-fields.json`.
-3. Every field of each form can be filled, and the filled copy reopens with the same fields.
-4. Installing into a project adds the agent and skills and leaves other files alone.
-5. A short field rejects multi-line text.
+3. Filling a form puts each answer in its own field, clears the placeholders, and keeps every other part of the `.docx`.
+4. A short field rejects multi-line text.
+5. The generated agent and skill files are valid YAML or TOML, skill names match their folders, and descriptions fit claude.ai's 200-character limit.
+6. Installing into a project uses each tool's documented paths, removes files the toolkit no longer ships, and leaves your own skills alone.
+7. claude.ai ZIPs have the skill folder at their root.
+
+The expected paths are written out in the tests instead of read from the scripts, so a wrong path in a script fails the test instead of agreeing with it. Each check was proven by planting a matching bug and confirming the tests fail.
 
 They run with the standard library in well under a second.
 
@@ -122,7 +126,7 @@ They run with the standard library in well under a second.
 | **Deleting the Markdown template** | Some facilitators work in Markdown notes. Generating its field sections from the shared list removes the drift risk without dropping it. |
 | **A templating engine or third-party libraries** | Plain `{{TOKEN}}` replacement and the standard library cover the need. Nothing to install, nothing to upgrade. |
 | **A generated-file header in every output** | The templates are copied by end users, so a "do not edit" banner would end up in their working documents. CI catches edits to generated files instead. |
-| **A larger test suite or linters** | The risk here is drift, not complex logic. Five focused checks cover it without slowing anyone down. |
+| **A larger test suite or linters** | The risk here is drift, not complex logic. Seven focused checks cover it without slowing anyone down. |
 | **Naming skills in user-facing docs** | People talk to the agent, not to skills. Naming skills there adds vocabulary nobody needs and makes renames costly. |
 | **Swapping Power Automate for neutral wording** | The audience runs on Microsoft 365, so the specific guidance helps more than a generic list would. |
 | **Touching files the toolkit doesn't own** | `sync.py` owns only each tool's skills and agents folders, so a renamed or deleted skill is cleaned up. Tool settings, such as `.claude/settings.local.json`, are left alone. Personal skills belong in your user-level skills folder, not in this repo. |
