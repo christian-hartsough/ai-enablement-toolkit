@@ -25,7 +25,7 @@ def load(name, path):
 
 
 sync = load("sync", ROOT / "tools/sync.py")
-fill_form = load("fill_form", SOURCE / "skills/use-case-guide/scripts/fill_form.py")
+fill_form = load("fill_form", SOURCE / "skills/form-guide/scripts/fill_form.py")
 FORMS = json.loads((SOURCE / "form-fields.json").read_text(encoding="utf-8"))
 
 
@@ -37,10 +37,10 @@ def document_xml(path):
 class ToolkitTests(unittest.TestCase):
 
     def test_tool_folders_match_source(self):
-        expected, skill_names = sync.build()
+        expected = sync.build()
         changed = [str(p.relative_to(ROOT)) for p, data in expected.items()
                    if not p.exists() or p.read_bytes() != data]
-        stale = [str(p.relative_to(ROOT)) for p in sync.stale_files(expected, skill_names)]
+        stale = [str(p.relative_to(ROOT)) for p in sync.stale_files(expected)]
         self.assertEqual(changed + stale, [], "Run: python tools/sync.py")
 
     def test_form_fields_match_spec(self):
