@@ -1,6 +1,6 @@
 # Repository Structure
 
-This page explains how the repository is laid out, why it's laid out that way, and which alternatives we considered and rejected. Read it before you change anything in `source/`, `tools/`, or the tool folders.
+This page explains how the repository is laid out, why it's laid out that way, and which alternatives we considered and rejected. For the tests, see [Test Structure](Test%20Structure.md). Read it before you change anything in `source/`, `tools/`, or the tool folders.
 
 ## The short version
 
@@ -15,6 +15,7 @@ This page explains how the repository is laid out, why it's laid out that way, a
 ai-enablement-toolkit/
 ├── README.md                    What the toolkit is and how to start
 ├── Repository Structure.md      This page
+├── Test Structure.md            What the tests check and why
 ├── source/                      The single place to edit content
 │   ├── How to Use the Toolkit.md
 │   ├── Workflow Capture.md
@@ -41,6 +42,7 @@ ai-enablement-toolkit/
 │   └── .agents/skills/
 ├── tools/sync.py                Builds Claude/ and Codex/ from source/
 ├── tools/install.py             Copies the agent and skills into a project, your home folder, or claude.ai ZIPs
+├── tools/check_tests.py         Plants bugs to prove the tests catch them
 ├── tests/test_toolkit.py        Seven small checks
 └── .github/workflows/checks.yml Runs the sync check and tests on every push
 ```
@@ -96,19 +98,7 @@ Both agents share the same thinking-partner instructions (`source/agent/instruct
 
 ### Minimal tests
 
-The tests check only what can quietly break the toolkit:
-
-1. The tool folders match `source/`.
-2. Each Word form's fields match `form-fields.json`.
-3. Filling a form puts each answer in its own field, clears the placeholders, and keeps every other part of the `.docx`.
-4. A short field rejects multi-line text.
-5. The generated agent and skill files are valid YAML or TOML, skill names match their folders, and descriptions fit claude.ai's 200-character limit.
-6. Installing into a project uses each tool's documented paths, removes files the toolkit no longer ships, and leaves your own skills alone.
-7. claude.ai ZIPs have the skill folder at their root.
-
-The expected paths are written out in the tests instead of read from the scripts, so a wrong path in a script fails the test instead of agreeing with it. Each check was proven by planting a matching bug and confirming the tests fail.
-
-They run with the standard library in well under a second.
+Seven standard-library tests cover what can quietly break the toolkit: drift between the tool folders and `source/`, forms filled wrongly, agent and skill files the tools can't load, and installs that miss or overwrite files. `tools/check_tests.py` proves they work by planting bugs. [Test Structure](Test%20Structure.md) explains each test and the reasoning behind them.
 
 ### Line endings are pinned
 

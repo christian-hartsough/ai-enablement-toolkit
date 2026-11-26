@@ -55,4 +55,4 @@ Try asking “Sketch the two invoice extraction options in draw.io. Show how a s
 
 ## Maintaining the toolkit
 
-`Claude/` and `Codex/` are generated from `source/`. Edit files in `source/`, then run `python tools/sync.py` and commit both. CI fails if the tool folders drift or a Word form stops matching its field list. See [Repository Structure](Repository%20Structure.md) for the layout, the skills the agent uses, and the reasoning behind it.
+`Claude/` and `Codex/` are generated from `source/`. Edit files in `source/`, then run `python tools/sync.py` and commit both. CI fails if the tool folders drift or a Word form stops matching its field list. See [Repository Structure](Repository%20Structure.md) for the layout, the skills the agent uses, and the reasoning behind it. See [Test Structure](Test%20Structure.md) for what the tests check and why.
