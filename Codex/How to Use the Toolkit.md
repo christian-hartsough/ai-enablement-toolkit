@@ -1,6 +1,6 @@
 # How to Use the AI Enablement Toolkit
 
-Use this kit to turn a conversation about someone’s work into a use case you can discuss with the team. You capture how the work happens, work through solution options with the agent, and write up what you recommend testing.
+Use this kit to turn a conversation about someone’s work into a decision the team can act on. The facilitator captures the workflow and runs the agent. Business users describe the work and review the options. The workflow owner decides what moves forward.
 
 - **Templates** give you places to capture the workflow and write up the use case.
 - **Solution Thinking Partner** is the agent you talk to. It helps develop promising ideas and challenges assumptions that could change the decision.
@@ -25,6 +25,10 @@ Give the agent your summary and any idea you already have. Ask it to explain wha
 
 ## 3. Write up the use case
 
-When you have a direction worth testing, fill in a working copy of the [Use Case Form](Use%20Case%20Form.docx) yourself or ask the agent to use Use Case Guide. The skill gives examples for each field and helps identify what’s missing. You can ask for draft entries in chat or for a populated Word copy.
+When you have a direction to recommend, fill in a working copy of the [Use Case Form](Use%20Case%20Form.docx) yourself or ask the agent to use Use Case Guide. Record the decision, next action, and owner in **Next step**. You can ask for draft entries in chat or for a populated Word copy.
 
 > Use the Use Case Guide to help me fill in the Word form based on our discussion. Flag anything I still need to confirm, then give me a completed Word copy.
+
+## Optional pilot handoff
+
+When the workflow owner decides to pilot or roll out a change, the facilitator or owner can fill in the [Adoption and Training Plan](Adoption%20and%20Training%20Plan.docx) in Word. Use it to identify participants, plan training and support, and agree on what to measure and when to review it.

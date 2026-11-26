@@ -16,7 +16,13 @@ Work through the six Word fields in this order. The invoice examples are illustr
 | Problem and users | Who does the work, what they need to accomplish, and where the current process falls short. Include frequency, effort, or impact when known. | Accounts Payable staff copy invoice totals from supplier emails into the approval queue. Formats vary, so staff sometimes have to check which amount is the total. |
 | Proposed solution | What would change, what people or tools would do, and why the approach fits. State when a person takes over if relevant. | Extract the amount and currency from predictable email formats using a parsing rule. Send ambiguous messages to a reviewer before approval. |
 | Expected value and success | What should improve, how to measure it, and any known baseline or target. Label estimates and proposed targets. | Compare time per invoice and the number of incorrect totals with manual entry. Establish the manual baseline during the pilot. |
-| Next step | The smallest useful test or decision, who should be involved, and what still needs to be confirmed. | Ask Accounts Payable to select representative emails and verify the correct totals. Check how many follow the same pattern before choosing an extraction method. |
+| Next step | Record the decision or recommendation, the next action, and who owns it. Note anything that could change the decision. | **Gather more evidence.** The Accounts Payable lead will sample recent emails and verify how often the total follows a consistent format. |
+
+Fit the decision, action, and owner in the existing **Next step** field. Use the user's decision if they have made one. Mark a recommendation as proposed and identify any decision or owner still open.
+
+- **Pilot.** The Accounts Payable lead will run a small trial on representative emails and compare incorrect totals with manual entry.
+- **Gather more evidence.** The Accounts Payable lead will sample recent emails and verify how often the total follows a consistent format.
+- **Pursue a simpler change.** The Accounts Payable lead will provide a standard email template with a labeled invoice total and check whether suppliers use it.
 
 Draft in plain business language. Check all six fields for coverage. Mark missing facts as open, distinguish expected benefits from results, and preserve decisions the user already made. Give the user labeled entries in chat when they want guidance or text to paste.
 
