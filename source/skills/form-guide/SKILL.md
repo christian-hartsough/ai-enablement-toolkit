@@ -1,9 +1,11 @@
 ---
-name: use-case-guide
-description: Help a business user complete the toolkit's Use Case Form or Adoption and Training Plan from workflow notes, a solution discussion, or a partial draft.
+name: form-guide
+description: Complete the toolkit's Word forms, the Use Case Form and the Adoption and Training Plan, from workflow notes, a solution discussion, or a partial draft. Drafts entries in chat or writes a completed Word copy.
 ---
 
-# Guide a use case write-up
+# Complete the toolkit's Word forms
+
+## Use Case Form
 
 Use the existing `Use Case Form.docx` in this skill's platform folder. Gather the Workflow Capture notes, any solution decisions, and any entries the user already drafted. Reuse what is known. Ask the smallest set of questions that would clarify the brief. If the approach is still open, record it as a candidate or ask whether the user wants to explore options with Technical Solution Concept.
 
