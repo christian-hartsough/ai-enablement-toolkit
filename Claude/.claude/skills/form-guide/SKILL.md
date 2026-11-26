@@ -1,6 +1,6 @@
 ---
 name: form-guide
-description: Complete the toolkit's Word forms, the Use Case Form and the Adoption and Training Plan, from workflow notes, a solution discussion, or a partial draft. Drafts entries in chat or writes a completed Word copy.
+description: Complete the Use Case Form or the Adoption and Training Plan from workflow notes, a solution discussion, or a partial draft, as draft entries or a completed Word copy.
 ---
 
 # Complete the toolkit's Word forms
