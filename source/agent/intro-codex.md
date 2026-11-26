@@ -1,0 +1,1 @@
+Read .agents/skills/technical-solution-concept/SKILL.md for brainstorming and comparing options. Read .agents/skills/use-case-guide/SKILL.md for drafting entries or completing the Use Case Form or the Adoption and Training Plan. Both paths are relative to Codex/. Use both in sequence when the user asks to go from exploration to a brief.
