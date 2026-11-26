@@ -29,7 +29,7 @@ ai-enablement-toolkit/
 │   │   └── intro-codex.md       How the Codex agent finds its skills
 │   └── skills/
 │       ├── technical-solution-concept/SKILL.md
-│       └── use-case-guide/
+│       └── form-guide/
 │           ├── SKILL.md         Field tables are generated, see below
 │           └── scripts/fill_form.py
 ├── Claude/                      Generated. Open this folder in Claude Code
@@ -56,17 +56,30 @@ Every shared file used to exist twice, and nothing stopped the two copies drifti
 
 ### One field list for the Word forms
 
-The Use Case fields used to be written out in three places: the Markdown template, the Word form, and the Use Case Guide's table. `source/form-fields.json` now defines each field once, with its tag, label, guidance, and example. From it, the sync script generates:
+The Use Case fields used to be written out in three places: the Markdown template, the Word form, and the skill's field table. `source/form-fields.json` now defines each field once, with its tag, label, guidance, and example. From it, the sync script generates:
 
 - the field sections of `Use Case Template.md`
-- the field tables in the Use Case Guide skill, for both forms
+- the field tables in the Form Guide skill, for both forms
 - the list of JSON keys the form filler accepts
 
 The Word forms themselves are still edited by hand in Word. A test confirms that each form's tagged fields match `form-fields.json`, so a renamed, missing, or extra field fails CI instead of silently breaking the agent.
 
+### One agent for every step, skills behind it
+
+People only need to know one thing: the Solution Thinking Partner can help at every step. The README and How-to guide say that and never name skills. Skills are how the agent organizes its own work, so they're named and split for the agent's benefit:
+
+| Skill | What the agent uses it for |
+| --- | --- |
+| **Technical Solution Concept** | Comparing options, testing ideas, and recommending the smallest step that settles a question |
+| **Form Guide** | Drafting entries for, or writing completed copies of, the Use Case Form and the Adoption and Training Plan |
+
+Workflow Capture help (interview questions and organizing notes) is short enough to live in the agent's own instructions.
+
+Both forms share one skill because they share one script and the same drafting rules. Two near-identical skills would duplicate instructions and give the agent a harder choice. The skill is called Form Guide rather than Use Case Guide so its name matches everything it does, which helps the agent pick it for the pilot plan too.
+
 ### One agent, two wrappers
 
-Both agents share the same thinking-partner instructions (`source/agent/instructions.md`). Only the parts that are really tool-specific differ: Claude's agent preloads skills through front matter, while Codex's agent reads skill files by path. Those two short paragraphs live in `intro-claude.md` and `intro-codex.md`, and the sync script builds the right file format for each tool.
+Both agents share the same thinking-partner instructions (`source/agent/instructions.md`). Only the parts that are really tool-specific differ: Claude's agent preloads skills through front matter, while Codex's agent reads skill files by path. Those short paragraphs live in `intro-claude.md` and `intro-codex.md`, and the sync script builds the right file format for each tool.
 
 ### One form filler for both forms
 
@@ -99,8 +112,9 @@ They run with the standard library in well under a second.
 | **A templating engine or third-party libraries** | Plain `{{TOKEN}}` replacement and the standard library cover the need. Nothing to install, nothing to upgrade. |
 | **A generated-file header in every output** | The templates are copied by end users, so a "do not edit" banner would end up in their working documents. CI catches edits to generated files instead. |
 | **A larger test suite or linters** | The risk here is drift, not complex logic. Four focused checks cover it without slowing anyone down. |
+| **Naming skills in user-facing docs** | People talk to the agent, not to skills. Naming skills there adds vocabulary nobody needs and makes renames costly. |
 | **Swapping Power Automate for neutral wording** | The audience runs on Microsoft 365, so the specific guidance helps more than a generic list would. |
-| **Touching files the toolkit doesn't own** | `sync.py` only manages the toolkit's own skill folders and agent files. Personal skills and tool settings, such as `.claude/settings.local.json`, are left alone. |
+| **Touching files the toolkit doesn't own** | `sync.py` owns only each tool's skills and agents folders, so a renamed or deleted skill is cleaned up. Tool settings, such as `.claude/settings.local.json`, are left alone. Personal skills belong in your user-level skills folder, not in this repo. |
 
 ## Common changes
 

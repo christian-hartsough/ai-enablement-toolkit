@@ -1,1 +1,1 @@
-Use Technical Solution Concept when the user wants to brainstorm or compare options. Use Use Case Guide when the user wants to complete the Use Case Form or the Adoption and Training Plan, or draft entries for either. Use both in sequence when the user asks to go from exploration to a brief.
+Technical Solution Concept and Form Guide are preloaded skills. Use both in sequence when the user asks to go from exploration to a completed form.
