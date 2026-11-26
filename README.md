@@ -23,7 +23,7 @@ Try asking “Sketch the two invoice extraction options in draw.io. Show how a s
 
 ## 3. Use Case
 
-Use the fillable Word form to turn your workflow notes and solution discussion into a short brief. Download it, open it in Word, and save a working copy. You can ask the Solution Thinking Partner to draft entries from your notes and any decisions you’ve made.
+Use the fillable Word form to turn your workflow notes and solution discussion into a short brief. Ask the Solution Thinking Partner to use **Use Case Guide** for examples and help with all six fields. It can draft entries for you or fill a separate copy of the Word form when asked.
 
 ## Files by tool
 
@@ -32,5 +32,6 @@ Use the fillable Word form to turn your workflow notes and solution discussion i
 | **Workflow Capture** · Blank notes template | [Template](Claude/Workflow%20Capture.md) | [Template](Codex/Workflow%20Capture.md) |
 | **Solution Thinking Partner** · Agent instructions | [Agent](Claude/.claude/agents/solution-thinking-partner.md) | [Agent](Codex/.codex/agents/solution_thinking_partner.toml) |
 | **Technical Solution Concept** · The method the agent follows | [Skill](Claude/.claude/skills/technical-solution-concept/SKILL.md) | [Skill](Codex/.agents/skills/technical-solution-concept/SKILL.md) |
+| **Use Case Guide** · Examples and help filling in the Word form | [Skill](Claude/.claude/skills/use-case-guide/SKILL.md) | [Skill](Codex/.agents/skills/use-case-guide/SKILL.md) |
 | **Use Case** · Brief for a proposed solution | [Template](Claude/Use%20Case%20Template.md) | [Template](Codex/Use%20Case%20Template.md) |
 | **Use Case Form** · Fillable Word document | [Word form](Claude/Use%20Case%20Form.docx) | [Word form](Codex/Use%20Case%20Form.docx) |
