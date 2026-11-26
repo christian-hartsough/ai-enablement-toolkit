@@ -5,7 +5,7 @@ Use this kit to turn a conversation about someone’s work into a decision the t
 - **Templates** give you places to capture the workflow and write up the use case.
 - **Solution Thinking Partner** is the agent you talk to. It helps develop promising ideas and challenges assumptions that could change the decision.
 - **Technical Solution Concept** is the skill the agent uses to compare options.
-- **Use Case Guide** is the skill the agent uses to help complete the Word form.
+- **Use Case Guide** is the skill the agent uses to help complete the Word forms.
 
 ## Bring the kit to your work
 
@@ -31,4 +31,6 @@ When you have a direction to recommend, fill in a working copy of the [Use Case 
 
 ## Optional pilot handoff
 
-When the workflow owner decides to pilot or roll out a change, the facilitator or owner can fill in the [Adoption and Training Plan](Adoption%20and%20Training%20Plan.docx) in Word. Use it to identify participants, plan training and support, and agree on what to measure and when to review it.
+When the workflow owner decides to pilot or roll out a change, the facilitator or owner can fill in the [Adoption and Training Plan](Adoption%20and%20Training%20Plan.docx) in Word or ask the agent to use Use Case Guide. Use it to identify participants, plan training and support, and agree on what to measure and when to review it.
+
+> Use the Use Case Guide to draft our Adoption and Training Plan from the use case we just completed. Give me a completed Word copy.

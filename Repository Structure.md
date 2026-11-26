@@ -1,0 +1,122 @@
+# Repository Structure
+
+This page explains how the repository is laid out, why it's laid out that way, and which alternatives we considered and rejected. Read it before you change anything in `source/`, `tools/`, or the tool folders.
+
+## The short version
+
+- **Edit `source/` only.** It holds the one copy of every template, form, skill, and agent instruction.
+- **Run `python tools/sync.py`** to rebuild `Claude/` and `Codex/` from it.
+- **Commit both** the source change and the regenerated tool folders.
+- **CI checks the rest.** It fails if a tool folder drifts from `source/` or a Word form stops matching its field list.
+
+## Layout
+
+```text
+ai-enablement-toolkit/
+├── README.md                    What the toolkit is and how to start
+├── Repository Structure.md      This page
+├── source/                      The single place to edit content
+│   ├── How to Use the Toolkit.md
+│   ├── Workflow Capture.md
+│   ├── Use Case Template.md     Field sections are generated, see below
+│   ├── Use Case Form.docx
+│   ├── Adoption and Training Plan.docx
+│   ├── form-fields.json         Field list for both Word forms
+│   ├── agent/                   Solution Thinking Partner instructions
+│   │   ├── description.txt      One-line description used by both tools
+│   │   ├── instructions.md      Shared body of the agent's instructions
+│   │   ├── intro-claude.md      How the Claude agent finds its skills
+│   │   └── intro-codex.md       How the Codex agent finds its skills
+│   └── skills/
+│       ├── technical-solution-concept/SKILL.md
+│       └── use-case-guide/
+│           ├── SKILL.md         Field tables are generated, see below
+│           └── scripts/fill_form.py
+├── Claude/                      Generated. Open this folder in Claude Code
+│   ├── (shared templates and forms)
+│   └── .claude/agents/ and .claude/skills/
+├── Codex/                       Generated. Open this folder in Codex
+│   ├── (shared templates and forms)
+│   ├── .codex/agents/
+│   └── .agents/skills/
+├── tools/sync.py                Builds Claude/ and Codex/ from source/
+├── tests/test_toolkit.py        Four small checks
+└── .github/workflows/checks.yml Runs the sync check and tests on every push
+```
+
+## Why it's built this way
+
+### Two complete tool folders
+
+Business users clone the repo, open one folder, and start a session. Claude Code and Codex each look for skills and agents at fixed paths relative to the folder you open: `.claude/` for Claude, and `.agents/` and `.codex/` for Codex. Giving each tool its own complete folder means nobody needs setup steps, path configuration, or knowledge of the other tool. The cost is duplication, which the next decision deals with.
+
+### One source, generated copies
+
+Every shared file used to exist twice, and nothing stopped the two copies drifting apart. Now `source/` is the only place to edit, and `tools/sync.py` copies it into both tool folders. The generated folders stay committed because they are the product. A business user downloading a ZIP from GitHub must get working folders without running a script.
+
+### One field list for the Word forms
+
+The Use Case fields used to be written out in three places: the Markdown template, the Word form, and the Use Case Guide's table. `source/form-fields.json` now defines each field once, with its tag, label, guidance, and example. From it, the sync script generates:
+
+- the field sections of `Use Case Template.md`
+- the field tables in the Use Case Guide skill, for both forms
+- the list of JSON keys the form filler accepts
+
+The Word forms themselves are still edited by hand in Word. A test confirms that each form's tagged fields match `form-fields.json`, so a renamed, missing, or extra field fails CI instead of silently breaking the agent.
+
+### One agent, two wrappers
+
+Both agents share the same thinking-partner instructions (`source/agent/instructions.md`). Only the parts that are really tool-specific differ: Claude's agent preloads skills through front matter, while Codex's agent reads skill files by path. Those two short paragraphs live in `intro-claude.md` and `intro-codex.md`, and the sync script builds the right file format for each tool.
+
+### One form filler for both forms
+
+`fill_form.py` reads the fillable fields from the Word file itself. Each field is a tagged content control, so the script needs no list of its own. Plain-text controls accept one line and rich-text controls accept several paragraphs. The same script handles the Use Case Form and the Adoption and Training Plan, and would handle a future form with tagged fields without any code change. It uses only the Python standard library and never overwrites an existing file.
+
+### Minimal tests
+
+The tests check only what can quietly break the toolkit:
+
+1. The tool folders match `source/`.
+2. Each Word form's fields match `form-fields.json`.
+3. Every field of each form can be filled, and the filled copy reopens with the same fields.
+4. A short field rejects multi-line text.
+
+They run with the standard library in well under a second.
+
+### Line endings are pinned
+
+`.gitattributes` keeps text files as LF on every machine, including Windows. Without it, a Windows checkout would convert line endings and the byte-for-byte sync check would report false drift.
+
+## What we avoided, and why
+
+| Avoided | Why |
+| --- | --- |
+| **Symlinks from the tool folders to `source/`** | Git on Windows checks symlinks out as small text files by default, so the skills would silently break for many business users. ZIP downloads from GitHub don't keep them either. |
+| **Making users run a build step** | The tool folders are committed ready to use. Only maintainers run `sync.py`. |
+| **Git submodules or a separate package** | That adds clone steps and version management for a handful of text files. |
+| **Generating the Word forms from code** | Word layout, shading, and content controls are much easier to design in Word than to rebuild in code, and a code-built form would be hard for non-developers to adjust. We generate the text around the forms and test that the forms match. |
+| **Deleting the Markdown template** | Some facilitators work in Markdown notes. Generating its field sections from the shared list removes the drift risk without dropping it. |
+| **A templating engine or third-party libraries** | Plain `{{TOKEN}}` replacement and the standard library cover the need. Nothing to install, nothing to upgrade. |
+| **A generated-file header in every output** | The templates are copied by end users, so a "do not edit" banner would end up in their working documents. CI catches edits to generated files instead. |
+| **A larger test suite or linters** | The risk here is drift, not complex logic. Four focused checks cover it without slowing anyone down. |
+| **Swapping Power Automate for neutral wording** | The audience runs on Microsoft 365, so the specific guidance helps more than a generic list would. |
+| **Touching files the toolkit doesn't own** | `sync.py` only manages the toolkit's own skill folders and agent files. Personal skills and tool settings, such as `.claude/settings.local.json`, are left alone. |
+
+## Common changes
+
+| To change | Edit | Then |
+| --- | --- | --- |
+| A template or guide | The file in `source/` | Run `python tools/sync.py` |
+| A form field's guidance or example | `source/form-fields.json` | Run the sync |
+| A Word form's layout or wording | The `.docx` in `source/`, in Word | Run the sync |
+| Add or rename a form field | The `.docx` in `source/` (set the content control's tag) **and** `source/form-fields.json` | Run the sync and the tests |
+| The agent's behavior | `source/agent/instructions.md` | Run the sync |
+| Add a skill | A new folder under `source/skills/` | Run the sync. It's added to both tools and the Claude agent's skill list |
+| Add a new Word form | The `.docx` in `source/`, the name in `SHARED_FILES` in `tools/sync.py`, and its fields in `form-fields.json` | Run the sync and the tests |
+
+Before committing, run:
+
+```text
+python tools/sync.py
+python -m unittest discover -s tests
+```

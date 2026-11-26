@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Word lock files created while a form is open.
+~$*.docx

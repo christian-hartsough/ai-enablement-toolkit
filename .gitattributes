@@ -1,0 +1,6 @@
+# Keep text files LF in every checkout (including Windows with autocrlf),
+# so the byte-for-byte sync check gives the same answer on every machine.
+* text=auto eol=lf
+
+# Word forms are binary; never convert or diff them as text.
+*.docx binary
