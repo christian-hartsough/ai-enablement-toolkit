@@ -20,7 +20,7 @@ The facilitator brings a shareable workflow summary to the agent. It helps compa
 
 Write up the recommendation in the fillable **Use Case Form**. Business users can fill it in directly in Word, or the facilitator can ask the agent to draft the entries or produce a completed copy. Record the decision, next action, and owner so the workflow owner can see who will do what.
 
-### Optional pilot handoff
+## 4. Pilot handoff
 
 When the workflow owner chooses to pilot or roll out a change, use the **Adoption and Training Plan** to agree on who will try it, how they’ll learn it, and when the team will review the results. Fill it in directly in Word or ask the agent to draft it from the completed use case.
 
