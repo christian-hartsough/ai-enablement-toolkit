@@ -1,6 +1,6 @@
 ---
 name: form-guide
-description: Complete the Use Case Form or the Adoption and Training Plan from workflow notes, a solution discussion, or a partial draft, as draft entries or a completed Word copy.
+description: Complete the Use Case Form, Adoption and Training Plan, or Value Realization Scorecard from notes or a draft, as chat entries or a completed Word copy.
 ---
 
 # Complete the toolkit's Word forms
@@ -29,13 +29,21 @@ When the workflow owner has chosen to pilot or roll out a change, help complete 
 
 Keep the success measures consistent with the use case brief. Mark missing names, dates, and baselines as open.
 
+## Value Realization Scorecard
+
+When the owner continues or rolls out after the pilot, help complete `assets/Value Realization Scorecard.docx` in this skill's folder, or the user's own copy. Cover kickoff, the two-week check-in, four-week results, and the decision. Start from the Adoption and Training Plan and the use case brief. The invoice examples are illustrative.
+
+{{VALUE_REALIZATION_FIELD_TABLE}}
+
+Record only adoption, seats assigned vs. used, time saved, quality or outcome, and high-level cost vs. savings. Do not add NPS surveys or vanity AI stats such as prompt counts, tokens, model calls, or click dashboards. For **Decision**, use one of: widen; pull the plug after exec review; change and retry; or invest more. Mark missing dates, baselines, and owners as open.
+
 ## Templates
 
-`assets/` also holds the Markdown versions: `Workflow Capture.md` for interview notes and `Use Case Template.md` for a use case brief. Copy them into the user's project folder when they want to work in Markdown instead of Word.
+`assets/` also holds the Markdown versions: `Workflow Capture.md` for interview notes, `Use Case Template.md` for a use case brief, and `Value Realization Scorecard.md` for the one-month review. Copy them into the user's project folder when they want to work in Markdown instead of Word.
 
 ## Write a completed Word copy
 
-If the user asks for a completed Word copy of either form, use [the form filler](scripts/fill_form.py) with Python 3. Prepare a UTF-8 JSON object containing the final field text, keyed by the form's field keys. Omit unknown fields so existing entries or blank placeholders remain.
+If the user asks for a completed Word copy of any form, use [the form filler](scripts/fill_form.py) with Python 3. Prepare a UTF-8 JSON object containing the final field text, keyed by the form's field keys. Omit unknown fields so existing entries or blank placeholders remain.
 
 {{FORM_FIELD_KEYS}}
 

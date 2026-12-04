@@ -1,9 +1,10 @@
 """Fill a toolkit Word form's tagged fields and write a separate editable copy.
 
-Works with any toolkit form (Use Case Form, Adoption and Training Plan). The
-fields are read from the form itself: each fillable field is a Word content
-control with a tag, and the JSON answers are keyed by those tags. Plain-text
-controls accept a single line; rich-text controls accept several paragraphs.
+Works with any toolkit form (Use Case Form, Adoption and Training Plan, Value
+Realization Scorecard). The fields are read from the form itself: each fillable
+field is a Word content control with a tag, and the JSON answers are keyed by
+those tags. Plain-text controls accept a single line; rich-text controls accept
+several paragraphs.
 """
 
 import argparse

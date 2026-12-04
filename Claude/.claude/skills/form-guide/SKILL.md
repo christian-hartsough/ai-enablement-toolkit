@@ -1,6 +1,6 @@
 ---
 name: form-guide
-description: Complete the Use Case Form or the Adoption and Training Plan from workflow notes, a solution discussion, or a partial draft, as draft entries or a completed Word copy.
+description: Complete the Use Case Form, Adoption and Training Plan, or Value Realization Scorecard from notes or a draft, as chat entries or a completed Word copy.
 ---
 
 # Complete the toolkit's Word forms
@@ -42,16 +42,31 @@ When the workflow owner has chosen to pilot or roll out a change, help complete 
 
 Keep the success measures consistent with the use case brief. Mark missing names, dates, and baselines as open.
 
+## Value Realization Scorecard
+
+When the owner continues or rolls out after the pilot, help complete `assets/Value Realization Scorecard.docx` in this skill's folder, or the user's own copy. Cover kickoff, the two-week check-in, four-week results, and the decision. Start from the Adoption and Training Plan and the use case brief. The invoice examples are illustrative.
+
+| Form field | What to capture | Example |
+| --- | --- | --- |
+| Use case and owner | Which use case this scorecard covers and who owns the one-month review. Mark tentative ownership. | Extract invoice totals from email. The Accounts Payable lead owns the review. |
+| Kickoff and baseline | Kickoff date; confirm why, how to use the change, and how feedback works; lock the baseline (from the pilot or a short week-1 sample). | Kickoff 3 March. Walked through the approval-queue step and the team channel for feedback. Baseline: 8 minutes per invoice and 3 incorrect totals per 50 invoices. |
+| Two-week check-in | Meeting date, early adoption and seats signals, friction fixed, and feedback so far. | 17 March. About half of in-scope invoices through the new step; 3 of 3 seats active. Flagged emails were unclear—added two examples to the checklist. |
+| Four-week results | Adoption; seats assigned vs. used; time saved; quality or outcome; period cost vs. estimated dollar value of time saved. Label estimates. | Adoption: 40 of 50 invoices. Seats: 3 assigned, 3 used. Time saved: about 4 minutes per invoice (estimate). Outcome: 1 incorrect total per 50. Cost vs. savings: ~$45 seat cost for the month vs. ~$200 estimated value of time saved. |
+| Decision | Choose one: widen; pull the plug after exec review; change and retry; or invest more. Note the next action and owner. | **Widen.** Add two more specialists next month. The Accounts Payable lead owns onboarding. |
+
+Record only adoption, seats assigned vs. used, time saved, quality or outcome, and high-level cost vs. savings. Do not add NPS surveys or vanity AI stats such as prompt counts, tokens, model calls, or click dashboards. For **Decision**, use one of: widen; pull the plug after exec review; change and retry; or invest more. Mark missing dates, baselines, and owners as open.
+
 ## Templates
 
-`assets/` also holds the Markdown versions: `Workflow Capture.md` for interview notes and `Use Case Template.md` for a use case brief. Copy them into the user's project folder when they want to work in Markdown instead of Word.
+`assets/` also holds the Markdown versions: `Workflow Capture.md` for interview notes, `Use Case Template.md` for a use case brief, and `Value Realization Scorecard.md` for the one-month review. Copy them into the user's project folder when they want to work in Markdown instead of Word.
 
 ## Write a completed Word copy
 
-If the user asks for a completed Word copy of either form, use [the form filler](scripts/fill_form.py) with Python 3. Prepare a UTF-8 JSON object containing the final field text, keyed by the form's field keys. Omit unknown fields so existing entries or blank placeholders remain.
+If the user asks for a completed Word copy of any form, use [the form filler](scripts/fill_form.py) with Python 3. Prepare a UTF-8 JSON object containing the final field text, keyed by the form's field keys. Omit unknown fields so existing entries or blank placeholders remain.
 
 - **Use Case Form.docx**: `use_case_name`, `workflow_owner`, `problem`, `solution`, `success`, `next_step`
 - **Adoption and Training Plan.docx**: `pilot_team_owner`, `workflow_and_behavior`, `training`, `support_and_feedback`, `success_and_review`
+- **Value Realization Scorecard.docx**: `use_case_and_owner`, `kickoff_and_baseline`, `two_week_check_in`, `four_week_results`, `decision`
 
 Run the command from the user's project folder. `<skill-folder>` is the folder that contains this SKILL.md: `.claude/skills/form-guide` (Claude Code) or `.agents/skills/form-guide` (Codex) in the project, or the same path under the home folder for a personal install. In claude.ai, it's wherever the uploaded skill is available. Replace `<skill-folder>` with that path, and the other paths with the draft JSON and a new output path. Write the draft JSON and the completed copy in the user's project folder, never inside the skill folder.
 

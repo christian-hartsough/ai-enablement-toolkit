@@ -2,7 +2,7 @@
 
 Use this kit to turn a conversation about someone’s work into a decision the team can act on. The facilitator captures the workflow and works with the agent. Business users describe the work and review the options. The workflow owner decides what moves forward.
 
-- **Templates and forms** give you places to capture the workflow, write up the use case, and plan a pilot.
+- **Templates and forms** give you places to capture the workflow, write up the use case, plan a pilot, and track value after rollout.
 - **Solution Thinking Partner** is the agent you talk to. It can help with every step below, from preparing interview questions to producing completed Word forms. Start wherever you are, and it will suggest what comes next. You can also complete any template or form on your own.
 
 ## Who does what
@@ -15,6 +15,7 @@ The agent drafts, compares, and organizes. People hold the conversations, confir
 | **2. Explore solutions** | Bring the summary to the agent. Gather any evidence it asks for, such as sample emails. | Check whether the proposed options fit the real work. | Flag constraints early, such as budget, systems, or policy. |
 | **3. Write the use case** | Complete the Use Case Form, alone or with the agent, and confirm every item flagged as open. | Review the brief for accuracy. | Decide what happens next: pilot, gather more evidence, make a simpler change, or stop. Name who owns the next step. |
 | **Pilot (optional)** | Draft the Adoption and Training Plan with the owner. | Take part in the pilot and give feedback. | Approve the plan, review the results, and decide whether to continue, adjust, or stop. |
+| **5. Value realization** | Draft the Value Realization Scorecard; help with kickoff and the two- and four-week reviews. | Use the change, give feedback, and help record results. | Own the one-month review and decide: widen, pull the plug, change and retry, or invest more. |
 
 ## Set up
 
@@ -93,3 +94,15 @@ When you have a direction to recommend, fill in a working copy of the [Use Case 
 When the workflow owner decides to pilot or roll out a change, the facilitator or owner can fill in the [Adoption and Training Plan](Adoption%20and%20Training%20Plan.docx) in Word or ask the agent to draft it. Use it to identify participants, plan training and support, and agree on what to measure and when to review it.
 
 > Draft our Adoption and Training Plan from the use case we just completed. Give me a completed Word copy.
+
+## 5. Value realization
+
+When the owner continues or rolls out after the pilot, fill in the [Value Realization Scorecard](Value%20Realization%20Scorecard.docx) (or the [Markdown copy](Value%20Realization%20Scorecard.md)) yourself or ask the agent to help.
+
+1. **Kickoff** — Meet the pilot team: why you’re doing this, how to use the new tool or workflow, and how to give feedback. Lock a baseline.
+2. **One month** — Run it. Meet at **two weeks** and **four weeks**. Record adoption, seats assigned vs. used, time saved, quality or outcome, high-level cost vs. savings, and feedback. A shared sheet or Teams list is enough.
+3. **Decide** — At four weeks, choose one path: **widen**; **pull the plug** after an exec review; **change and retry**; or **invest more**.
+
+Skip NPS surveys and vanity AI stats such as prompt counts, tokens, model calls, or click dashboards.
+
+> Draft our Value Realization Scorecard from the adoption plan and use case. Give me a completed Word copy.

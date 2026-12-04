@@ -22,7 +22,9 @@ ai-enablement-toolkit/
 │   ├── Use Case Template.md     Field sections are generated, see below
 │   ├── Use Case Form.docx
 │   ├── Adoption and Training Plan.docx
-│   ├── form-fields.json         Field list for both Word forms
+│   ├── Value Realization Scorecard.docx
+│   ├── Value Realization Scorecard.md
+│   ├── form-fields.json         Field list for the Word forms
 │   ├── agent/                   Solution Thinking Partner instructions
 │   │   ├── description.txt      One-line description used by both tools
 │   │   ├── instructions.md      Shared body of the agent's instructions
@@ -82,11 +84,11 @@ People only need to know one thing: the Solution Thinking Partner can help at ev
 | Skill | What the agent uses it for |
 | --- | --- |
 | **Technical Solution Concept** | Comparing options, testing ideas, and recommending the smallest step that settles a question |
-| **Form Guide** | Drafting entries for, or writing completed copies of, the Use Case Form and the Adoption and Training Plan |
+| **Form Guide** | Drafting entries for, or writing completed copies of, the Use Case Form, the Adoption and Training Plan, and the Value Realization Scorecard |
 
 Workflow Capture help (interview questions and organizing notes) is short enough to live in the agent's own instructions.
 
-Both forms share one skill because they share one script and the same drafting rules. Two near-identical skills would duplicate instructions and give the agent a harder choice. The skill is called Form Guide rather than Use Case Guide so its name matches everything it does, which helps the agent pick it for the pilot plan too.
+The forms share one skill because they share one script and the same drafting rules. Separate skills would duplicate instructions and give the agent a harder choice. The skill is called Form Guide rather than Use Case Guide so its name matches everything it does, including the pilot plan and the value scorecard.
 
 ### One agent, two wrappers
 
@@ -94,7 +96,7 @@ Both agents share the same thinking-partner instructions (`source/agent/instruct
 
 ### One form filler for both forms
 
-`fill_form.py` reads the fillable fields from the Word file itself. Each field is a tagged content control, so the script needs no list of its own. Plain-text controls accept one line and rich-text controls accept several paragraphs. The same script handles the Use Case Form and the Adoption and Training Plan, and would handle a future form with tagged fields without any code change. It uses only the Python standard library and never overwrites an existing file.
+`fill_form.py` reads the fillable fields from the Word file itself. Each field is a tagged content control, so the script needs no list of its own. Plain-text controls accept one line and rich-text controls accept several paragraphs. The same script handles the Use Case Form, the Adoption and Training Plan, and the Value Realization Scorecard, and would handle a future form with tagged fields without any code change. It uses only the Python standard library and never overwrites an existing file.
 
 ### Minimal tests
 
