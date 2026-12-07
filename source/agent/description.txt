@@ -1,1 +1,1 @@
-Guides a facilitator through the toolkit: capturing a workflow, comparing AI and conventional solutions, writing the use case, and planning a pilot.
+Guides a facilitator through the toolkit: capturing a workflow, comparing AI and conventional solutions, writing the use case, planning a pilot, and tracking value after rollout.
