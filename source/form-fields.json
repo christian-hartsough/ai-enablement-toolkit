@@ -89,5 +89,45 @@
         "example": "Adoption: share of invoices handled through the new step. Outcome: incorrect totals compared with the manual baseline. The owner reviews results after four weeks."
       }
     ]
+  },
+  "value_realization": {
+    "form": "Value Realization Scorecard.docx",
+    "fields": [
+      {
+        "key": "use_case_and_owner",
+        "label": "Use case and owner",
+        "single_line": false,
+        "capture": "Which use case this scorecard covers and who owns the one-month review. Mark tentative ownership.",
+        "example": "Extract invoice totals from email. The Accounts Payable lead owns the review."
+      },
+      {
+        "key": "kickoff_and_baseline",
+        "label": "Kickoff and baseline",
+        "single_line": false,
+        "capture": "Kickoff date; confirm why, how to use the change, and how feedback works; lock the baseline (from the pilot or a short week-1 sample).",
+        "example": "Kickoff 3 March. Walked through the approval-queue step and the team channel for feedback. Baseline: 8 minutes per invoice and 3 incorrect totals per 50 invoices."
+      },
+      {
+        "key": "two_week_check_in",
+        "label": "Two-week check-in",
+        "single_line": false,
+        "capture": "Meeting date, early adoption and seats signals, friction fixed, and feedback so far.",
+        "example": "17 March. About half of in-scope invoices through the new step; 3 of 3 seats active. Flagged emails were unclear—added two examples to the checklist."
+      },
+      {
+        "key": "four_week_results",
+        "label": "Four-week results",
+        "single_line": false,
+        "capture": "Adoption; seats assigned vs. used; time saved; quality or outcome; period cost vs. estimated dollar value of time saved. Label estimates.",
+        "example": "Adoption: 40 of 50 invoices. Seats: 3 assigned, 3 used. Time saved: about 4 minutes per invoice (estimate). Outcome: 1 incorrect total per 50. Cost vs. savings: ~$45 seat cost for the month vs. ~$200 estimated value of time saved."
+      },
+      {
+        "key": "decision",
+        "label": "Decision",
+        "single_line": false,
+        "capture": "Choose one: widen; pull the plug after exec review; change and retry; or invest more. Note the next action and owner.",
+        "example": "**Widen.** Add two more specialists next month. The Accounts Payable lead owns onboarding."
+      }
+    ]
   }
 }

@@ -31,7 +31,7 @@ MUTATIONS = [
     ("Filler drops the single-line check", FILL, "if is_single_line(fields[key]) and len(value.splitlines()) != 1:", "if False:"),
     ("Filler writes answers into the wrong fields", FILL, "        control = fields[key]\n        properties", "        control = fields[list(fields)[(list(fields).index(key) + 1) % len(fields)]]\n        properties"),
     ("Filler drops other parts of the .docx (styles etc.)", FILL, "        for entry in original.infolist():", "        for entry in original.infolist()[:1]:"),
-    ("Sync stops bundling form assets into the skill", "tools/sync.py", '"Use Case Form.docx",\n        "Adoption and Training Plan.docx",\n        "Use Case Template.md",', '"Adoption and Training Plan.docx",\n        "Use Case Template.md",'),
+    ("Sync stops bundling form assets into the skill", "tools/sync.py", '"Use Case Form.docx",\n        "Adoption and Training Plan.docx",\n        "Value Realization Scorecard.docx",\n        "Use Case Template.md",', '"Adoption and Training Plan.docx",\n        "Value Realization Scorecard.docx",\n        "Use Case Template.md",'),
     ("Sync stops quoting the agent description (YAML colon bug)", "tools/sync.py", "description: {json.dumps(description)}", "description: {description}"),
     ("Codex agent TOML gets malformed", "tools/sync.py", "developer_instructions = \"\"\"\\n{instructions}\\n\"\"\"", "developer_instructions = \"\"\"\\n{instructions}\\n\""),
     ("Skill front-matter name no longer matches its folder", "source/skills/form-guide/SKILL.md", "name: form-guide", "name: forms-guide"),

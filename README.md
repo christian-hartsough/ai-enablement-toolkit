@@ -24,6 +24,10 @@ Write up the recommendation in the fillable **Use Case Form**. Business users ca
 
 When the workflow owner chooses to pilot or roll out a change, use the **Adoption and Training Plan** to agree on who will try it, how they’ll learn it, and when the team will review the results. Fill it in directly in Word or ask the agent to draft it from the completed use case.
 
+## 5. Value realization
+
+After the owner continues or rolls out, use the **Value Realization Scorecard** for a one-month review: kickoff with the team, check-ins at two and four weeks, then decide whether to widen, pull the plug, change and retry, or invest more. Track adoption, seats, time saved, quality or outcome, and high-level cost vs. savings.
+
 ## Tool setup
 
 Clone this repository, then add the agent and its skills to your project folder from the repository root:
@@ -52,6 +56,7 @@ Try asking “Sketch the two invoice extraction options in draw.io. Show how a s
 | **Use Case** · Brief for a proposed solution | [Template](Claude/Use%20Case%20Template.md) | [Template](Codex/Use%20Case%20Template.md) |
 | **Use Case Form** · Fillable Word document | [Word form](Claude/Use%20Case%20Form.docx) | [Word form](Codex/Use%20Case%20Form.docx) |
 | **Adoption and Training Plan** · Optional pilot or rollout handoff | [Word form](Claude/Adoption%20and%20Training%20Plan.docx) | [Word form](Codex/Adoption%20and%20Training%20Plan.docx) |
+| **Value Realization Scorecard** · One-month review after rollout | [Word form](Claude/Value%20Realization%20Scorecard.docx) · [Markdown](Claude/Value%20Realization%20Scorecard.md) | [Word form](Codex/Value%20Realization%20Scorecard.docx) · [Markdown](Codex/Value%20Realization%20Scorecard.md) |
 
 ## Maintaining the toolkit
 

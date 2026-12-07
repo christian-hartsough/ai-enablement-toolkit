@@ -23,6 +23,8 @@ SHARED_FILES = [
     "Use Case Template.md",
     "Use Case Form.docx",
     "Adoption and Training Plan.docx",
+    "Value Realization Scorecard.md",
+    "Value Realization Scorecard.docx",
 ]
 
 # Shared files bundled into a skill's assets/ folder, so the skill still works
@@ -31,7 +33,9 @@ SKILL_ASSETS = {
     "form-guide": [
         "Use Case Form.docx",
         "Adoption and Training Plan.docx",
+        "Value Realization Scorecard.docx",
         "Use Case Template.md",
+        "Value Realization Scorecard.md",
         "Workflow Capture.md",
     ],
 }
@@ -65,7 +69,7 @@ def field_table(fields):
 
 
 def template_fields(fields):
-    """Use Case Template body: short fields as bullets, long ones as sections."""
+    """Markdown template body: short fields as bullets, long ones as sections."""
     blocks = []
     for f in fields:
         if f["single_line"]:
@@ -76,7 +80,9 @@ def template_fields(fields):
             else:
                 blocks.append(line)
         else:
-            blocks.append(f"## {f['label']}\n\n{f['guidance']}")
+            # Use Case fields carry form guidance; scorecard fields use capture text.
+            body = f.get("guidance") or f["capture"]
+            blocks.append(f"## {f['label']}\n\n{body}")
     return "\n\n".join(blocks)
 
 
@@ -94,8 +100,14 @@ def tokens():
     spec = json.loads(read(SOURCE / "form-fields.json"))
     return {
         "{{USE_CASE_TEMPLATE_FIELDS}}": template_fields(spec["use_case"]["fields"]),
+        "{{VALUE_REALIZATION_TEMPLATE_FIELDS}}": template_fields(
+            spec["value_realization"]["fields"]
+        ),
         "{{USE_CASE_FIELD_TABLE}}": field_table(spec["use_case"]["fields"]),
         "{{ADOPTION_PLAN_FIELD_TABLE}}": field_table(spec["adoption_plan"]["fields"]),
+        "{{VALUE_REALIZATION_FIELD_TABLE}}": field_table(
+            spec["value_realization"]["fields"]
+        ),
         "{{FORM_FIELD_KEYS}}": field_keys(spec),
     }
 
