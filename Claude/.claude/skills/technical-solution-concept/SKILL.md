@@ -32,10 +32,8 @@ For a proposed workflow, sketch the path from trigger through result. Identify s
 
 Match the response to the stage of the conversation. When exploring, surface plausible directions, the tradeoffs that matter, and the question or evidence that would narrow the choice. When the user is ready for a concept, summarize the recommendation, the strongest alternative, the proposed workflow, key assumptions, and the smallest validation step. Define what a good result would look like against the current workflow. Stay at concept level unless implementation is requested.
 
-## Sketch concepts with draw.io
+## Sketch concepts as flowcharts
 
-When the user asks for a sketch or a visual would clarify a design choice, use the draw.io integration if available. Prefer an editable `.drawio` file when the user wants to keep or revise the sketch. Share the file path or the editor link returned by the integration.
+When the user asks for a sketch or a visual would clarify a design choice, create a flowchart with the tools available (for example Mermaid or a plain-text diagram). Prefer whatever format the environment supports so the user can read and revise it easily.
 
 Show the trigger, the steps that differ between options, and the decisions or handoffs that matter. For invoice extraction, show a script and an AI extractor feeding the same validation and approval steps, with ambiguous results routed to a reviewer. Mark unresolved choices so the sketch can evolve as the conversation does.
-
-If draw.io is unavailable, explain that and offer a lightweight sketch in the conversation.
