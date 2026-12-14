@@ -41,12 +41,6 @@ Start a session in that project and ask for `solution-thinking-partner` in Claud
 
 The setup guide covers every option, including claude.ai, along with updating and troubleshooting. Read it for [Claude](Claude/How%20to%20Use%20the%20Toolkit.md#set-up) or [Codex](Codex/How%20to%20Use%20the%20Toolkit.md#set-up).
 
-### Optional draw.io integration
-
-Set up the draw.io plugin for Codex CLI or Claude Code to create editable `.drawio` files. [Official draw.io setup](https://www.drawio.com/docs/manual/generate/drawio-mcp-server/#create-diagram-files-in-your-project)
-
-Try asking “Sketch the two invoice extraction options in draw.io. Show how a script and an AI extractor feed the same validation and approval steps.”
-
 ## Files by tool
 
 | Piece | Claude | Codex |

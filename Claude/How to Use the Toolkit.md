@@ -79,7 +79,7 @@ The agent can suggest questions before the conversation, then organize what you 
 
 ## 2. Explore solutions
 
-Give the agent your summary and any idea you already have. Ask it to explain what holds up, compare the strongest alternatives, and identify what evidence would change its recommendation. If a diagram would help, ask for an editable draw.io sketch once the optional integration is set up.
+Give the agent your summary and any idea you already have. Ask it to explain what holds up, compare the strongest alternatives, and identify what evidence would change its recommendation. If a diagram would help, ask for a flowchart (for example Mermaid or plain text).
 
 > Our team manually copies invoice totals from emails. Help me compare a parsing rule with AI extraction. Tell me where each would fail and what sample we should test before choosing.
 
